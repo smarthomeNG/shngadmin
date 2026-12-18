@@ -105,6 +105,8 @@ describe('SystemComponent', () => {
         { interface: 'docker0', address: '172.17.0.1', prefixlen: 16 },
         { interface: 'bond0', address: '192.168.178.100', prefixlen: 24 },
         { interface: 'docker-123', address: '192.168.144.1', prefixlen: 20 },
+        { interface: 'br-0123456789ab', address: '192.168.144.2', prefixlen: 20 },
+        { interface: 'br-0123456789a', address: '192.168.144.3', prefixlen: 20 },
         { interface: 'bond0', address: 'fd3f:41ee:113:0:9209:d0ff:fe24:219d', prefixlen: 64 },
         { interface: 'dockerbridge', address: '192.0.2.1', prefixlen: 24 },
       ],
@@ -116,11 +118,14 @@ describe('SystemComponent', () => {
     expect(host.textContent).toContain('bond0: 192.168.178.100/24');
     expect(host.textContent).toContain('bond0: fd3f:41ee:113:0:9209:d0ff:fe24:219d/64');
     expect(host.textContent).toContain('dockerbridge: 192.0.2.1/24');
+    expect(host.textContent).toContain('br-0123456789a: 192.168.144.3/20');
     expect(host.textContent).not.toContain('docker0');
+    expect(host.textContent).not.toContain('br-0123456789ab');
     expect(docker.open).toBe(false);
-    expect(docker.querySelector('summary')?.textContent).toContain('(2)');
+    expect(docker.querySelector('summary')?.textContent).toContain('(3)');
     expect(docker.textContent).toContain('docker0: 172.17.0.1/16');
     expect(docker.textContent).toContain('docker-123: 192.168.144.1/20');
+    expect(docker.textContent).toContain('br-0123456789ab: 192.168.144.2/20');
   });
 
   it('should render the Docker section when there are no other addresses', () => {

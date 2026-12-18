@@ -79,7 +79,11 @@ export class SystemComponent implements OnDestroy, OnInit {
     const host: SystemAddress[] = [];
     const docker: SystemAddress[] = [];
     for (const address of this.systeminfo().addresses ?? []) {
-      if (address.interface === 'docker0' || address.interface.startsWith('docker-')) {
+      if (
+        address.interface === 'docker0' ||
+        address.interface.startsWith('docker-') ||
+        /^br-[0-9a-f]{12}$/i.test(address.interface)
+      ) {
         docker.push(address);
       } else {
         host.push(address);
