@@ -105,6 +105,15 @@ p-tabs {
   width: 100%;
 }
 
+.system-addresses {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.system-addresses > span {
+  display: block;
+}
+
 /* Padding for Icons */
 .info-content > span:nth-child(6n + 1),
 .info-content > span:nth-child(6n + 4) {

@@ -82,6 +82,27 @@ describe('SystemComponent', () => {
     expect(component.systeminfo().node).toBe(systeminfoFixture.node);
   });
 
+  it('should render all addresses with their interface and prefix', () => {
+    component.systeminfo.set({
+      ...systeminfoFixture,
+      addresses: [
+        { interface: 'bond0', address: '2a00:6020:4683:d700:9209:d0ff:fe24:219d', prefixlen: 64 },
+        { interface: 'bond0', address: 'fd3f:41ee:113:0:9209:d0ff:fe24:219d', prefixlen: 64 },
+      ],
+    });
+    fixture.detectChanges();
+
+    const addresses = fixture.nativeElement.querySelector('.system-addresses') as HTMLElement;
+    expect(addresses.textContent).toContain('bond0: 2a00:6020:4683:d700:9209:d0ff:fe24:219d/64');
+    expect(addresses.textContent).toContain('bond0: fd3f:41ee:113:0:9209:d0ff:fe24:219d/64');
+  });
+
+  it('should fall back to the legacy IP fields when addresses are unavailable', () => {
+    const addresses = fixture.nativeElement.querySelector('.system-addresses') as HTMLElement;
+    expect(addresses.textContent).toContain('IPv4: 10.0.0.174');
+    expect(addresses.textContent).not.toContain('IPv6:');
+  });
+
   // startPypiPoll() drives its first fetch through timer(0, 5000), which
   // schedules via setTimeout even for a 0ms delay - fakeAsync()/tick() need
   // zone.js (unavailable now that the app is zoneless), so these use Jest's

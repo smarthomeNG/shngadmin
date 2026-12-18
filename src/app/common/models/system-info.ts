@@ -2,6 +2,7 @@
 // Datatype for <shng-server>:<port>/api/system/info
 //
 export interface SystemInfo {
+  addresses?: SystemAddress[];
   now: string;
   ostype?: string;
   osflavor?: string;
@@ -26,4 +27,10 @@ export interface SystemInfo {
   ip: string;
   ipv6: string;
   pid: string;
+}
+
+export interface SystemAddress {
+  interface: string;
+  address: string;
+  prefixlen: number;
 }

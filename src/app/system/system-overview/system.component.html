@@ -78,11 +78,21 @@
               <span>{{ 'SYSTEM.HOST' | translate }}:</span>
               <span
                 >{{ systeminfo().node }}
-                @if (systeminfo().ip !== '0.0.0.0') {
-                  <span> &nbsp; &nbsp; - &nbsp; &nbsp; IPv4: {{ systeminfo().ip }}</span>
-                }
-                @if (systeminfo().ipv6 !== '::1') {
-                  <span> &nbsp; &nbsp; - &nbsp; &nbsp; IPv6: {{ systeminfo().ipv6 }}</span>
+                @if (systeminfo().addresses?.length) {
+                  <span class="system-addresses">
+                    @for (address of systeminfo().addresses ?? []; track $index) {
+                      <span>{{ address.interface }}: {{ address.address }}/{{ address.prefixlen }}</span>
+                    }
+                  </span>
+                } @else {
+                  <span class="system-addresses">
+                    @if (systeminfo().ip !== '0.0.0.0') {
+                      <span>IPv4: {{ systeminfo().ip }}</span>
+                    }
+                    @if (systeminfo().ipv6 !== '::1') {
+                      <span>IPv6: {{ systeminfo().ipv6 }}</span>
+                    }
+                  </span>
                 }
               </span>
 
