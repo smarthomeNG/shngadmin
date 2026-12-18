@@ -76,7 +76,7 @@ p-tabs {
 
   display: grid;
   grid-template-columns: 110px minmax(140px, 280px) 1fr;
-  grid-auto-rows: minmax(50px, max-content);
+  grid-auto-rows: max-content;
 }
 
 .info-footer {
@@ -97,7 +97,8 @@ p-tabs {
   width: 100%;
 }
 
-.info-content > span {
+.info-content > span,
+.info-content > .host-info {
   min-height: 50px;
   padding: 12px 0;
   align-self: stretch;
@@ -114,6 +115,19 @@ p-tabs {
   display: block;
 }
 
+.docker-addresses {
+  margin-top: 0.25rem;
+}
+
+.docker-addresses summary {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.docker-addresses > span {
+  display: block;
+}
+
 /* Padding for Icons */
 .info-content > span:nth-child(6n + 1),
 .info-content > span:nth-child(6n + 4) {
@@ -123,7 +137,8 @@ p-tabs {
 /* Background color for every other line */
 .info-content > span:nth-child(6n + 1),
 .info-content > span:nth-child(6n + 2),
-.info-content > span:nth-child(6n + 3) {
+.info-content > span:nth-child(6n + 3),
+.info-content > .host-info:nth-child(6n + 3) {
   background: var(--shng-cell-alt-bg);
 }
 

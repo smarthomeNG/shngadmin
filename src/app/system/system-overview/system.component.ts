@@ -29,7 +29,7 @@ import { Ripple } from 'primeng/ripple';
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
 import { APP_NAME, APP_VERSION, APP_VERSION_DETAIL, APP_VERSION_REF } from '../../app.component';
 import { PypiInfo } from '../../common/models/pypi-info';
-import { SystemInfo } from '../../common/models/system-info';
+import { SystemAddress, SystemInfo } from '../../common/models/system-info';
 import { LogService } from '../../common/services/log.service';
 import { ServerApiService } from '../../common/services/server-api.service';
 import { SharedService } from '../../common/services/shared.service';
@@ -75,6 +75,18 @@ export class SystemComponent implements OnDestroy, OnInit {
   private readonly pypiPollStop$ = new Subject<void>();
 
   readonly systeminfo = signal<SystemInfo>(<SystemInfo>{});
+  readonly addressGroups = computed(() => {
+    const host: SystemAddress[] = [];
+    const docker: SystemAddress[] = [];
+    for (const address of this.systeminfo().addresses ?? []) {
+      if (address.interface === 'docker0' || address.interface.startsWith('docker-')) {
+        docker.push(address);
+      } else {
+        host.push(address);
+      }
+    }
+    return { host, docker };
+  });
   readonly pypiinfo = signal<PypiInfo[]>([]);
   reqinfodisplay!: Record<string, string>;
   readonly plugincount = signal(0);

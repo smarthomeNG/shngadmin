@@ -95,6 +95,47 @@ describe('SystemComponent', () => {
     const addresses = fixture.nativeElement.querySelector('.system-addresses') as HTMLElement;
     expect(addresses.textContent).toContain('bond0: 2a00:6020:4683:d700:9209:d0ff:fe24:219d/64');
     expect(addresses.textContent).toContain('bond0: fd3f:41ee:113:0:9209:d0ff:fe24:219d/64');
+    expect(fixture.nativeElement.querySelector('.docker-addresses')).toBeNull();
+  });
+
+  it('should group Docker addresses in a collapsed section after other interfaces', () => {
+    component.systeminfo.set({
+      ...systeminfoFixture,
+      addresses: [
+        { interface: 'docker0', address: '172.17.0.1', prefixlen: 16 },
+        { interface: 'bond0', address: '192.168.178.100', prefixlen: 24 },
+        { interface: 'docker-123', address: '192.168.144.1', prefixlen: 20 },
+        { interface: 'bond0', address: 'fd3f:41ee:113:0:9209:d0ff:fe24:219d', prefixlen: 64 },
+        { interface: 'dockerbridge', address: '192.0.2.1', prefixlen: 24 },
+      ],
+    });
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement.querySelector('.system-addresses') as HTMLElement;
+    const docker = fixture.nativeElement.querySelector('.docker-addresses') as HTMLDetailsElement;
+    expect(host.textContent).toContain('bond0: 192.168.178.100/24');
+    expect(host.textContent).toContain('bond0: fd3f:41ee:113:0:9209:d0ff:fe24:219d/64');
+    expect(host.textContent).toContain('dockerbridge: 192.0.2.1/24');
+    expect(host.textContent).not.toContain('docker0');
+    expect(docker.open).toBe(false);
+    expect(docker.querySelector('summary')?.textContent).toContain('(2)');
+    expect(docker.textContent).toContain('docker0: 172.17.0.1/16');
+    expect(docker.textContent).toContain('docker-123: 192.168.144.1/20');
+  });
+
+  it('should render the Docker section when there are no other addresses', () => {
+    component.systeminfo.set({
+      ...systeminfoFixture,
+      addresses: [{ interface: 'docker0', address: '172.17.0.1', prefixlen: 16 }],
+    });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.docker-addresses')?.textContent).toContain(
+      '172.17.0.1/16',
+    );
+    expect(fixture.nativeElement.querySelector('.host-info')?.textContent).not.toContain(
+      'IPv4: 10.0.0.174',
+    );
   });
 
   it('should fall back to the legacy IP fields when addresses are unavailable', () => {

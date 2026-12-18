@@ -76,14 +76,24 @@
 
               <span><img src="assets/img/terminal-server.svg" height="16" width="16" /></span>
               <span>{{ 'SYSTEM.HOST' | translate }}:</span>
-              <span
-                >{{ systeminfo().node }}
+              <div class="host-info">
+                {{ systeminfo().node }}
                 @if (systeminfo().addresses?.length) {
                   <span class="system-addresses">
-                    @for (address of systeminfo().addresses ?? []; track $index) {
+                    @for (address of addressGroups().host; track $index) {
                       <span>{{ address.interface }}: {{ address.address }}/{{ address.prefixlen }}</span>
                     }
                   </span>
+                  @if (addressGroups().docker.length) {
+                    <details class="docker-addresses">
+                      <summary>
+                        {{ 'SYSTEM.DOCKER_ADDRESSES' | translate }} ({{ addressGroups().docker.length }})
+                      </summary>
+                      @for (address of addressGroups().docker; track $index) {
+                        <span>{{ address.interface }}: {{ address.address }}/{{ address.prefixlen }}</span>
+                      }
+                    </details>
+                  }
                 } @else {
                   <span class="system-addresses">
                     @if (systeminfo().ip !== '0.0.0.0') {
@@ -94,7 +104,7 @@
                     }
                   </span>
                 }
-              </span>
+              </div>
 
               @if (['debian', 'raspbian'].includes(systeminfo().osflavor ?? '')) {
                 <span><img [src]="'assets/img/' + systeminfo().osflavor + '.svg'" /></span>

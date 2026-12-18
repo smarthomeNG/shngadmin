@@ -84,6 +84,7 @@
     "SHNG_PLG_VERSION": "Version des extensions",
     "SHNG_ADMIN_GUI": "Interface d'administration",
     "HOST": "Hôte",
+    "DOCKER_ADDRESSES": "Adresses Docker",
     "OS": "Système d'exploitation",
     "ARCHITECTURE": "architecture",
     "USER": "Utilisateur du SE",
